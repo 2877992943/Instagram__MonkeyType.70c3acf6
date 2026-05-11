@@ -401,14 +401,6 @@ def render_parameter(param: inspect.Parameter) -> str:
         rendered = render_annotation(anno)
         formatted = "{}: {}".format(formatted, rendered)
 
-    if param.default is not inspect.Parameter.empty:
-        formatted = "{} = ...".format(formatted)
-
-    if kind == inspect.Parameter.VAR_POSITIONAL:
-        formatted = "*" + formatted
-    elif kind == inspect.Parameter.VAR_KEYWORD:
-        formatted = "**" + formatted
-
     return formatted
 
 
