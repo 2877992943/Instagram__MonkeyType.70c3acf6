@@ -289,12 +289,6 @@ class GenericTypeRewriter(Generic[T], ABC):
             )
         return self.make_container_type(self.rewrite_container_type(cls), elems)
 
-    def rewrite_Dict(self, dct):
-        return self._rewrite_container(Dict, dct)
-
-    def rewrite_List(self, lst):
-        return self._rewrite_container(List, lst)
-
     def rewrite_Set(self, st):
         return self._rewrite_container(Set, st)
 
