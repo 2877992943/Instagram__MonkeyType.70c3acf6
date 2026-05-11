@@ -240,7 +240,6 @@ def shrink_traced_types(
     return_type = (
         shrink_types(return_types, max_typed_dict_size) if return_types else None
     )
-    yield_type = shrink_types(yield_types, max_typed_dict_size) if yield_types else None
     return (shrunken_arg_types, return_type, yield_type)
 
 
