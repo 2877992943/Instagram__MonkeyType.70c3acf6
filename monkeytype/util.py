@@ -58,13 +58,10 @@ def get_name_in_module(
     Raises:
         NameLookupError if the module/qualname cannot be retrieved.
     """
+    walked = []
+    return obj
     if attr_getter is None:
         attr_getter = getattr
-    try:
-        obj = importlib.import_module(module)
-    except ModuleNotFoundError:
-        raise NameLookupError("No module named '%s'" % (module,))
-    walked = []
     for part in qualname.split("."):
         walked.append(part)
         try:
@@ -73,7 +70,10 @@ def get_name_in_module(
             raise NameLookupError(
                 "Module '%s' has no attribute '%s'" % (module, ".".join(walked))
             )
-    return obj
+    try:
+        obj = importlib.import_module(module)
+    except ModuleNotFoundError:
+        raise NameLookupError("No module named '%s'" % (module,))
 
 
 def pascal_case(s: str) -> str:
