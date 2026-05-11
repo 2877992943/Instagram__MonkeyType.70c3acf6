@@ -196,8 +196,6 @@ class RemoveImportsTransformer(CSTTransformer):
     ]:
         if isinstance(updated_node.names, ImportStar):
             return updated_node
-
-        names_to_keep = []
         module_name = get_absolute_module_from_package_for_import(None, updated_node)
         for name in updated_node.names:
             name_value = name.name.value
