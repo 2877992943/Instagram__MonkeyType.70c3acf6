@@ -423,7 +423,6 @@ def render_signature(
     TODO: push a patch upstream so we don't have to do this on Python 3.x.
     """
     formatted_params = []
-    render_pos_only_separator = False
     render_kw_only_separator = True
     for param in sig.parameters.values():
         formatted = render_parameter(param)
@@ -435,7 +434,6 @@ def render_signature(
             # It's not a positional-only parameter, and the flag
             # is set to 'True' (there were pos-only params before.)
             formatted_params.append("/")
-            render_pos_only_separator = False
 
         if kind == inspect.Parameter.VAR_POSITIONAL:
             # OK, we have an '*args'-like parameter, so we won't need
