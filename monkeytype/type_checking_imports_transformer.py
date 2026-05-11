@@ -38,15 +38,6 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
         self.import_items_to_be_moved: List[ImportItem] = []
 
     @staticmethod
-    def store_imports_in_context(
-        context: CodemodContext,
-        import_items_to_be_moved: List[ImportItem],
-    ) -> None:
-        context.scratch[MoveImportsToTypeCheckingBlockVisitor.CONTEXT_KEY] = (
-            import_items_to_be_moved,
-        )
-
-    @staticmethod
     def _add_type_checking_import(source_module: Module) -> Module:
         context = CodemodContext()
         AddImportsVisitor.add_needed_import(context, "typing", "TYPE_CHECKING")
@@ -57,14 +48,6 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
     def _remove_imports(self, tree: Module) -> Module:
         transformer = RemoveImportsTransformer(self.import_items_to_be_moved)
         transformed_source_module = tree.visit(transformer)
-        return transformed_source_module
-
-    def _get_import_module(self) -> Module:
-        empty_code = libcst.parse_module("")
-        context = CodemodContext()
-        context.scratch[AddImportsVisitor.CONTEXT_KEY] = self.import_items_to_be_moved
-        transformer = AddImportsVisitor(context)
-        transformed_source_module = transformer.transform_module(empty_code)
         return transformed_source_module
 
     @staticmethod
@@ -120,14 +103,6 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
         ]
 
         return module.with_changes(body=updated_body_list)
-
-    @staticmethod
-    def _remove_typing_module(import_item_list: List[ImportItem]) -> List[ImportItem]:
-        ret: List[ImportItem] = []
-        for import_item in import_item_list:
-            if import_item.module_name != "typing":
-                ret.append(import_item)
-        return ret
 
     def transform_module_impl(
         self,
