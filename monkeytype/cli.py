@@ -128,9 +128,8 @@ def get_stub(
         )
     if not traces:
         return None
-    rewriter = args.config.type_rewriter()
     if args.disable_type_rewriting:
-        rewriter = NoOpRewriter()
+        pass
     stubs = build_module_stubs_from_traces(
         traces,
         args.config.max_typed_dict_size(),
